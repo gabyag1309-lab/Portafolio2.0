@@ -22,6 +22,7 @@ import {
   initializeCheatsheetDetails
 } from "./cheatsheets.js";
 
+import { initializeWeather } from "./weather.js";
 
 // =========================
 // INSERT HEADER AND FOOTER
@@ -77,3 +78,7 @@ initializeCheatsheets();
 // Cheatsheets detail page
 
 initializeCheatsheetDetails();
+
+// Weather Dashboard
+
+initializeWeather();

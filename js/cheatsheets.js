@@ -10,175 +10,116 @@ import {
 
 
 // ========================================
-// 1. CHEATSHEETS CARDS AND TABS
+// 1. DISPLAY ALL CHEATSHEETS CARDS
 // ========================================
 
 export function initializeCheatsheets() {
 
-  const tabsContainer = document.getElementById("cheatsheets-tabs");
   const cardsContainer = document.getElementById("cheatsheets-grid");
 
-  if (!tabsContainer || !cardsContainer) return;
+  if (!cardsContainer) return;
 
-  let activeCategory = categories[0];
-
-
-  // --------------------------------------
-  // CREATE CATEGORY TABS
-  // --------------------------------------
-
-  function renderTabs() {
-
-    tabsContainer.innerHTML = "";
-
-    categories.forEach((category, index) => {
-
-      const button = document.createElement("button");
-
-      button.className = "cheatsheet-tab";
-      button.type = "button";
-      button.textContent = category;
-
-      button.setAttribute("role", "tab");
-
-      button.setAttribute(
-        "aria-selected",
-        category === activeCategory
-      );
-
-      button.setAttribute(
-        "aria-controls",
-        "cheatsheets-grid"
-      );
-
-      button.id = `tab-${index}`;
-
-      button.addEventListener("click", () => {
-
-        activeCategory = category;
-
-        renderTabs();
-        renderCards();
-
-      });
-
-      tabsContainer.appendChild(button);
-
-    });
-
-  }
+  // Clear existing cards
+  cardsContainer.innerHTML = "";
 
 
-  // --------------------------------------
-  // CREATE CARDS
-  // --------------------------------------
+  // Generate ALL cards (no category filtering)
 
-  function renderCards() {
+  cheatsheets.forEach(card => {
 
-    cardsContainer.innerHTML = "";
+    const article = document.createElement("article");
 
-    const filteredCards = cheatsheets.filter(
-      card => card.category === activeCategory
+    article.className = "cheatsheet-card";
+
+
+    // Main clickable link
+
+    const cardLink = document.createElement("a");
+
+    cardLink.className = "cheatsheet-card-link";
+    cardLink.href = card.href;
+
+    cardLink.setAttribute(
+      "aria-label",
+      `Open ${card.title} cheatsheet`
     );
 
-    filteredCards.forEach(card => {
 
-      const article = document.createElement("article");
+    // Technology icon
 
-      article.className = "cheatsheet-card";
+    const icon = document.createElement("img");
 
+    icon.className = "cheatsheet-icon";
 
-      // Main clickable link
+    icon.src =
+    card.icon === "visualstudiocode"
+      ? "https://raw.githubusercontent.com/MicrosoftDocs/visualstudio-docs/main/docs/media/vs-code-logo.svg"
+      : `https://cdn.simpleicons.org/${card.icon}/${card.iconColor}`;
 
-      const cardLink = document.createElement("a");
-
-      cardLink.className = "cheatsheet-card-link";
-      cardLink.href = card.href;
-
-      cardLink.setAttribute(
-        "aria-label",
-        `Open ${card.title} cheatsheet`
-      );
+    icon.alt = `${card.title} icon`;
+    icon.loading = "lazy";
 
 
-      // Technology icon
+    // Title
 
-      const icon = document.createElement("img");
+    const title = document.createElement("h3");
 
-      icon.className = "cheatsheet-icon";
-
-      icon.src =
-        `https://cdn.simpleicons.org/${card.icon}/${card.iconColor}`;
-
-      icon.alt = `${card.title} icon`;
-      icon.loading = "lazy";
+    title.textContent = card.title;
 
 
-      // Title
+    // Description
 
-      const title = document.createElement("h3");
+    const description = document.createElement("p");
 
-      title.textContent = card.title;
-
-
-      // Description
-
-      const description = document.createElement("p");
-
-      description.textContent = card.description;
+    description.textContent = card.description;
 
 
-      // Footer
+    // Card footer
 
-      const footer = document.createElement("span");
+    const footer = document.createElement("span");
 
-      footer.className = "cheatsheet-card-footer";
-      footer.textContent = "View cheatsheet →";
-
-
-      cardLink.append(
-        icon,
-        title,
-        description,
-        footer
-      );
-
-      article.appendChild(cardLink);
+    footer.className = "cheatsheet-card-footer";
+    footer.textContent = "View cheatsheet →";
 
 
-      // External resource
+    cardLink.append(
+      icon,
+      title,
+      description,
+      footer
+    );
 
-      if (card.externalUrl) {
-
-        const externalLink = document.createElement("a");
-
-        externalLink.className = "cheatsheet-external-link";
-        externalLink.href = card.externalUrl;
-
-        externalLink.target = "_blank";
-        externalLink.rel = "noopener noreferrer";
-
-        externalLink.textContent = "Official resource ↗";
-
-        article.appendChild(externalLink);
-
-      }
-
-      cardsContainer.appendChild(article);
-
-    });
-
-  }
+    article.appendChild(cardLink);
 
 
-  renderTabs();
-  renderCards();
+    // External resource
+
+    if (card.externalUrl) {
+
+      const externalLink = document.createElement("a");
+
+      externalLink.className = "cheatsheet-external-link";
+
+      externalLink.href = card.externalUrl;
+      externalLink.target = "_blank";
+      externalLink.rel = "noopener noreferrer";
+
+      externalLink.textContent = "Official resource ↗";
+
+      article.appendChild(externalLink);
+
+    }
+
+
+    cardsContainer.appendChild(article);
+
+  });
 
 }
 
 
 // ========================================
-// 2. CREATE CHEATSHEET DETAIL PAGE
+// 2. GENERATE CHEATSHEET DETAIL PAGE
 // ========================================
 
 export function initializeCheatsheetDetails() {
@@ -189,9 +130,11 @@ export function initializeCheatsheetDetails() {
 
   if (!container) return;
 
+  container.innerHTML = "";
+
 
   // --------------------------------------
-  // CREATE A SECTION
+  // GENERATE EACH CHEATSHEET
   // --------------------------------------
 
   cheatsheets.forEach(card => {
@@ -202,21 +145,25 @@ export function initializeCheatsheetDetails() {
     section.id = card.id;
 
 
-    // Section header
+    // ----------------------------------
+    // SECTION HEADER
+    // ----------------------------------
 
     const header = document.createElement("div");
 
     header.className = "detail-header";
 
 
-    // Icon
+    // Technology icon
 
     const icon = document.createElement("img");
 
     icon.className = "detail-icon";
 
     icon.src =
-      `https://cdn.simpleicons.org/${card.icon}/${card.iconColor}`;
+      card.icon === "visualstudiocode"
+        ? "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/visualstudiocode.svg"
+        : `https://cdn.simpleicons.org/${card.icon}/${card.iconColor}`;
 
     icon.alt = `${card.title} icon`;
 
@@ -254,9 +201,9 @@ export function initializeCheatsheetDetails() {
     section.appendChild(header);
 
 
-    // ----------------------------------
+    // --------------------------------------
     // CONTENT SECTIONS
-    // ----------------------------------
+    // --------------------------------------
 
     card.sections.forEach(content => {
 
@@ -264,6 +211,8 @@ export function initializeCheatsheetDetails() {
 
       contentSection.className = "detail-content";
 
+
+      // Heading
 
       const heading = document.createElement("h3");
 
@@ -296,6 +245,7 @@ export function initializeCheatsheetDetails() {
         content.items.forEach(item => {
 
           const listItem = document.createElement("li");
+
 
           // Items can be [title, description] or plain text
 
@@ -343,16 +293,18 @@ export function initializeCheatsheetDetails() {
       }
 
 
+      // Add content section
+
       section.appendChild(contentSection);
 
     });
 
 
-    // ----------------------------------
+    // --------------------------------------
     // PRACTICAL TIPS
-    // ----------------------------------
+    // --------------------------------------
 
-    if (card.tips) {
+    if (card.tips && card.tips.length > 0) {
 
       const tipsContainer = document.createElement("div");
 
@@ -362,6 +314,7 @@ export function initializeCheatsheetDetails() {
       const tipsTitle = document.createElement("h3");
 
       tipsTitle.textContent = "Practical Tips";
+
 
       const tipsList = document.createElement("ul");
 
@@ -375,6 +328,7 @@ export function initializeCheatsheetDetails() {
 
       });
 
+
       tipsContainer.append(
         tipsTitle,
         tipsList
@@ -385,9 +339,9 @@ export function initializeCheatsheetDetails() {
     }
 
 
-    // ----------------------------------
-    // EXTERNAL RESOURCE BUTTON
-    // ----------------------------------
+    // --------------------------------------
+    // OFFICIAL RESOURCE
+    // --------------------------------------
 
     if (card.externalUrl) {
 
@@ -400,14 +354,15 @@ export function initializeCheatsheetDetails() {
 
       externalLink.className = "detail-external-link";
 
-      externalLink.textContent = `Visit official ${card.title} resource ↗`;
+      externalLink.textContent =
+        `Visit official ${card.title} resource ↗`;
 
       section.appendChild(externalLink);
 
     }
 
 
-    // Add section to page
+    // Add complete cheatsheet to page
 
     container.appendChild(section);
 
@@ -415,14 +370,16 @@ export function initializeCheatsheetDetails() {
 
 
   // --------------------------------------
-  // SCROLL TO THE SELECTED CHEATSHEET
+  // SCROLL TO SELECTED CHEATSHEET
   // --------------------------------------
 
-  const selectedId = decodeURIComponent(
-    window.location.hash.substring(1)
-  );
+  function scrollToSelectedCheatsheet() {
 
-  if (selectedId) {
+    const selectedId = decodeURIComponent(
+      window.location.hash.substring(1)
+    );
+
+    if (!selectedId) return;
 
     const selectedSection = document.getElementById(selectedId);
 
@@ -436,5 +393,10 @@ export function initializeCheatsheetDetails() {
     }
 
   }
+
+
+  // Wait until sections are rendered
+
+  requestAnimationFrame(scrollToSelectedCheatsheet);
 
 }

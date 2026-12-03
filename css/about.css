@@ -76,18 +76,15 @@
 
 .timeline-item {
   position: relative;
-
   background-color: var(--color-background);
   border: 1px solid var(--color-light-blue);
   border-radius: 15px;
-
   padding: 25px;
   margin-bottom: 25px;
-
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
+  transform 0.3s ease,
+  box-shadow 0.3s ease,
+  border-color 0.3s ease;
 }
 
 .timeline-item:last-child {
@@ -99,21 +96,15 @@
 
 .timeline-item::before {
   content: "";
-
   position: absolute;
   left: -40px;
   top: 30px;
-
   width: 15px;
   height: 15px;
-
   background-color: var(--color-secondary);
   border: 3px solid var(--color-background);
   border-radius: 50%;
 }
-
-
-/* Timeline hover effects */
 
 /* Smooth transition for the timeline dot */
 .timeline-item::before {
@@ -172,12 +163,10 @@
   background-color: var(--color-background);
   border: 1px solid var(--color-light-blue);
   border-radius: 15px;
-
   padding: 25px;
-
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  transform 0.3s ease,
+  box-shadow 0.3s ease;
 }
 
 .profile-section .about-card:hover {

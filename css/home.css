@@ -11,16 +11,12 @@
 
 .hero {
   min-height: 450px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: var(--spacing-xl) var(--spacing-md);
   box-sizing: border-box;
-
   background-color: var(--color-ice-blue);
-
   border-radius: 30px;
   margin: 20px;
 }
@@ -30,11 +26,9 @@
   width: 100%;
   max-width: 1100px;
   margin: 0 auto;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   gap: 60px;
 }
 
@@ -47,14 +41,12 @@
 .hero h1 {
   color: var(--color-primary);
   font-size: clamp(2.5rem, 6vw, 4.5rem);
-
   margin: 0 0 var(--spacing-sm);
 }
 
 .hero h2 {
   color: var(--color-secondary);
   font-size: clamp(1.2rem, 3vw, 1.8rem);
-
   font-weight: 400;
   margin: 0 0 var(--spacing-md);
 }
@@ -63,7 +55,6 @@
   color: var(--font-color);
   font-size: 1.1rem;
   line-height: 1.7;
-
   margin: 0;
   max-width: 600px;
 }
@@ -75,7 +66,6 @@
 
 .hero-image {
   flex: 0 0 280px;
-
   display: flex;
   justify-content: center;
   align-items: center;
@@ -83,15 +73,11 @@
 
 .hero-image img {
   display: block;
-
   width: 100%;
   max-width: 280px;
   height: auto;
-
   object-fit: contain;
-
   border-radius: 20px;
-
   box-shadow: 0 10px 30px rgba(36, 59, 90, 0.15);
 }
 
@@ -103,7 +89,6 @@
 .about-section {
   max-width: 1100px;
   margin: 0 auto;
-
   padding: var(--spacing-xl) var(--spacing-md);
   box-sizing: border-box;
 }
@@ -111,14 +96,12 @@
 .about-intro {
   max-width: 750px;
   margin: 0 auto;
-
   text-align: center;
 }
 
 .about-intro h2 {
   color: var(--color-primary);
   font-size: clamp(1.8rem, 4vw, 2.5rem);
-
   margin: 0 0 var(--spacing-md);
 }
 
@@ -126,7 +109,6 @@
   color: var(--font-color);
   font-size: 1.05rem;
   line-height: 1.8;
-
   margin: 0 auto;
 }
 
@@ -137,7 +119,6 @@
 
 .cheatsheets-section {
   padding: var(--spacing-xl) var(--spacing-md);
-
   text-align: center;
   background-color: var(--color-huesito);
 }
@@ -145,14 +126,12 @@
 .cheatsheets-section h2 {
   color: var(--color-primary);
   font-size: 2rem;
-
   margin: 0 0 var(--spacing-md);
 }
 
 .cheatsheets-section p {
   max-width: 650px;
   margin: 0 auto;
-
   color: var(--font-color);
   line-height: 1.7;
 }
@@ -164,7 +143,6 @@
 
 .resources-section {
   padding: var(--spacing-xl) var(--spacing-md);
-
   text-align: center;
   background-color: var(--color-background);
 }
@@ -172,14 +150,12 @@
 .resources-section h2 {
   color: var(--color-primary);
   font-size: 2rem;
-
   margin: 0 0 var(--spacing-md);
 }
 
 .resources-section p {
   max-width: 650px;
   margin: 0 auto;
-
   color: var(--font-color);
   line-height: 1.7;
 }
@@ -330,18 +306,13 @@
 .cheatsheet-tab {
   background-color: transparent;
   color: var(--color-primary);
-
   border: 1px solid var(--color-light-blue);
   border-radius: 25px;
-
   padding: 10px 18px;
-
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 500;
-
   cursor: pointer;
-
   transition: all 0.3s ease;
 }
 
@@ -350,7 +321,6 @@
 .cheatsheet-tab[aria-selected="true"] {
   background-color: var(--color-secondary);
   color: white;
-
   border-color: var(--color-secondary);
 }
 
@@ -359,7 +329,6 @@
 .cheatsheet-tab:hover:not([aria-selected="true"]) {
   background-color: var(--color-ice-blue);
   border-color: var(--color-secondary);
-
   transform: translateY(-2px);
 }
 
@@ -370,9 +339,7 @@
 
 .cheatsheets-grid {
   display: grid;
-
   grid-template-columns: repeat(3, 1fr);
-
   gap: 25px;
 }
 
@@ -383,17 +350,12 @@
 
 .cheatsheet-card {
   background-color: var(--color-background);
-
   border: 1px solid var(--color-light-blue);
   border-radius: 16px;
-
   padding: 25px;
-
   display: flex;
   flex-direction: column;
-
   min-height: 230px;
-
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease,
@@ -402,9 +364,7 @@
 
 .cheatsheet-card:hover {
   transform: translateY(-6px);
-
   border-color: var(--color-secondary);
-
   box-shadow: 0 8px 20px rgba(36, 59, 90, 0.12);
 }
 
@@ -415,7 +375,6 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-
   text-decoration: none;
   color: inherit;
 }
@@ -426,25 +385,20 @@
 .cheatsheet-icon {
   width: 38px;
   height: 38px;
-
   object-fit: contain;
-
   margin-bottom: 18px;
 }
 
 .cheatsheet-card h3 {
   color: var(--color-primary);
-
   font-size: 1.2rem;
   margin-bottom: 10px;
 }
 
 .cheatsheet-card p {
   color: var(--font-color);
-
   font-size: 0.95rem;
   line-height: 1.6;
-
   margin-bottom: 18px;
 }
 
@@ -453,12 +407,9 @@
 
 .cheatsheet-card-footer {
   color: var(--color-secondary);
-
   font-size: 0.9rem;
   font-weight: 600;
-
   margin-top: auto;
-
   transition: transform 0.3s ease;
 }
 
@@ -472,14 +423,10 @@
 .cheatsheet-external-link {
   display: inline-block;
   align-self: flex-start;
-
   color: var(--color-secondary);
-
   font-size: 0.8rem;
   font-weight: 500;
-
   margin-top: 15px;
-
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -584,4 +531,232 @@
     grid-template-columns: 1fr;
   }
 
+}
+
+
+/* ========================================
+    WEATHER DASHBOARD
+======================================== */
+
+/* Main weather section */
+#weather {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 70px var(--spacing-md);
+  box-sizing: border-box;
+}
+
+#weather h2 {
+  color: var(--color-primary);
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* ========================================
+   CURRENT WEATHER CARD
+======================================== */
+
+.weather-today {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 30px;
+  margin-bottom: 30px;
+  background-color: var(--color-ice-blue);
+  border: 1px solid var(--color-light-blue);
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(36, 59, 90, 0.08);
+}
+
+.weather-today h3 {
+  color: var(--color-secondary);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.weather-today h4 {
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+/* Temperature and weather icon */
+.current-weather-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+#weather-icon {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+#temperature {
+  color: var(--color-primary);
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+#weather-description {
+  color: var(--color-secondary);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Weather details */
+.weather-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 35px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-light-blue);
+}
+
+.weather-details p {
+  color: var(--font-color);
+  margin: 0;
+}
+
+.weather-details span {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* ========================================
+   3-DAY FORECAST
+======================================== */
+
+.weather-forecast h3 {
+  color: var(--color-primary);
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+}
+
+/* Three cards in one row */
+.forecast-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Individual forecast card */
+.forecast-card {
+  min-width: 0;
+  padding: 22px 15px;
+  text-align: center;
+  background-color: var(--color-huesito);
+  border: 1px solid var(--color-light-blue);
+  border-radius: 16px;
+  box-shadow: 0 5px 15px rgba(36, 59, 90, 0.06);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.forecast-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(36, 59, 90, 0.12);
+}
+
+.forecast-card h4 {
+  color: var(--color-primary);
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.forecast-card img {
+  display: block;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.forecast-card p {
+  color: var(--font-color);
+  font-size: 0.9rem;
+  margin: 8px 0;
+}
+
+.forecast-card .forecast-temperature {
+  color: var(--color-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+/* ========================================
+   WEATHER DARK MODE
+======================================== */
+
+[data-theme="dark"] #weather h2,
+[data-theme="dark"] .weather-forecast h3 {
+  color: #d7e5f4;
+}
+
+[data-theme="dark"] .weather-today {
+  background-color: #26384e;
+  border-color: #52769b;
+}
+
+[data-theme="dark"] .weather-today h4,
+[data-theme="dark"] #temperature,
+[data-theme="dark"] .weather-details span {
+  color: #d7e5f4;
+}
+
+[data-theme="dark"] .weather-details p,
+[data-theme="dark"] #weather-description {
+  color: #d1dce8;
+}
+
+[data-theme="dark"] .forecast-card {
+  background-color: #1e2d40;
+  border-color: #52769b;
+}
+
+[data-theme="dark"] .forecast-card h4,
+[data-theme="dark"] .forecast-card .forecast-temperature {
+  color: #d7e5f4;
+}
+
+[data-theme="dark"] .forecast-card p {
+  color: #d1dce8;
+}
+
+/* ========================================
+   WEATHER RESPONSIVE DESIGN
+======================================== */
+
+@media screen and (max-width: 600px) {
+  #weather {
+    padding: 50px 16px;
+  }
+
+  .weather-today {
+    padding: 22px;
+  }
+
+  .current-weather-info {
+    gap: 12px;
+  }
+
+  #temperature {
+    font-size: 2.5rem;
+  }
+
+  .weather-details {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .forecast-container {
+    grid-template-columns: 1fr;
+  }
 }
