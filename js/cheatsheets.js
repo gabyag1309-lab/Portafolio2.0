@@ -45,15 +45,14 @@ export function initializeCheatsheets() {
     );
 
 
+    
     // Technology icon
-
     const icon = document.createElement("img");
 
     icon.className = "cheatsheet-icon";
 
-    icon.src =
-    card.icon === "visualstudiocode"
-      ? "https://raw.githubusercontent.com/MicrosoftDocs/visualstudio-docs/main/docs/media/vs-code-logo.svg"
+    icon.src = card.icon === "visualstudiocode"
+      ? "./images/vscode.png"
       : `https://cdn.simpleicons.org/${card.icon}/${card.iconColor}`;
 
     icon.alt = `${card.title} icon`;
@@ -154,16 +153,15 @@ export function initializeCheatsheetDetails() {
     header.className = "detail-header";
 
 
+    
     // Technology icon
-
     const icon = document.createElement("img");
 
     icon.className = "detail-icon";
 
-    icon.src =
-      card.icon === "visualstudiocode"
-        ? "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/visualstudiocode.svg"
-        : `https://cdn.simpleicons.org/${card.icon}/${card.iconColor}`;
+    icon.src = card.icon === "visualstudiocode"
+      ? "../images/vscode.png"
+      : `https://cdn.simpleicons.org/${card.icon}/${card.iconColor}`;
 
     icon.alt = `${card.title} icon`;
 
