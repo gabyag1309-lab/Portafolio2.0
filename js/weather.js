@@ -7,7 +7,7 @@
 
 // 1. API CONFIGURATION
 
-const API_KEY = "4c2a66748cb64108b9b181408260212";
+const API_KEY = "2ea5aedf985a4982b16201141260712";
 const CITY = "Sevilla";
 
 
@@ -20,7 +20,7 @@ async function getWeather() {
     console.log("Requesting weather data...");
 
     // Build the API URL
-    const url = `https://api.weatherapi.com/v1/forecast.json?key=4c2a66748cb64108b9b181408260212&q=Sevilla&days=3`;
+    const url = `https://api.weatherapi.com/v1/forecast.json?key=2ea5aedf985a4982b16201141260712&q=Sevilla&days=3`;
 
     // Send request to the API
     const response = await fetch(url);

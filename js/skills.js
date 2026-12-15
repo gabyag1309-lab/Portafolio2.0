@@ -41,21 +41,37 @@ const skills = [
 ];
 
 
-/* 2. CREATE ICON URL */
+/* 2. CUSTOM ICON URLS */
+
+const customIcons = {
+  css3: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
+
+  visualstudiocode: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg"
+};
+
+
+/* 3. CREATE ICON URL */
 
 function getIconUrl(icon, color) {
+
+  // Use Devicon for CSS3 and Visual Studio Code
+  if (customIcons[icon]) {
+    return customIcons[icon];
+  }
+
+  // Use Simple Icons for the remaining skills
   return `https://cdn.simpleicons.org/${icon}/${color}`;
 }
 
 
-/* 3. FALLBACK ICON URL */
+/* 4. FALLBACK ICON URL */
 
 function getFallbackUrl(icon) {
   return `https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/${icon}.svg`;
 }
 
 
-/* 4. RENDER SKILLS */
+/* 5. RENDER SKILLS */
 
 export function renderSkills() {
 
@@ -87,4 +103,3 @@ export function renderSkills() {
   }).join("");
 
 }
-

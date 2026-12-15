@@ -173,7 +173,6 @@
   white-space: pre;
 }
 
-
 /* ========================================
    PRACTICAL TIPS
 ======================================== */
@@ -197,15 +196,18 @@
 }
 
 
+
 /* ========================================
    EXTERNAL RESOURCE LINK
 ======================================== */
 
 .detail-external-link {
-  display: inline-block;
-  background-color: var(--color-primary);
-  color: white;
+  display: inline-flex;
+  align-items: center;
+  background-color: #52769b;
+  color: #ffffff;
   padding: 12px 22px;
+  border: 1px solid #52769b;
   border-radius: 9px;
   font-weight: 600;
   text-decoration: none;
@@ -213,9 +215,26 @@
 }
 
 .detail-external-link:hover {
-  background-color: var(--color-secondary);
-  transform: translateY(-3px);
+  background-color: #243b5a;
+  border-color: #243b5a;
+  color: #ffffff;
+  transform: translateY(-2px);
 }
+
+/* Dark mode */
+
+[data-theme="dark"] .detail-external-link {
+  background-color: #52769b;
+  border-color: #52769b;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .detail-external-link:hover {
+  background-color: #6689ad;
+  border-color: #6689ad;
+  color: #ffffff;
+}
+
 
 
 /* ========================================
@@ -235,18 +254,22 @@
   color: #d1dce8;
 }
 
+/* Main cheatsheet card */
 [data-theme="dark"] .cheatsheet-detail-section {
-  background-color: #1e2d40;
+  background-color: #26384e;
   border-color: #52769b;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
+/* Header separator */
 [data-theme="dark"] .detail-header {
   border-color: #52769b;
 }
 
+/* Information lists and practical tips */
 [data-theme="dark"] .detail-list li,
 [data-theme="dark"] .detail-tips {
-  background-color: #26384e;
+  background-color: #1e2d40;
 }
 
 [data-theme="dark"] .detail-list strong {
@@ -257,6 +280,13 @@
 [data-theme="dark"] .detail-tips li {
   color: #d1dce8;
 }
+
+/* Code blocks */
+[data-theme="dark"] .detail-content pre {
+  background-color: #172333;
+  color: #e7eef5;
+}
+
 
 
 /* ========================================

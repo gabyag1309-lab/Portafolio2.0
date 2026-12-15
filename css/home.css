@@ -118,9 +118,14 @@
 ======================================== */
 
 .cheatsheets-section {
-  padding: var(--spacing-xl) var(--spacing-md);
+  width: auto;
+  max-width: none;
+  margin: 45px 20px 20px;
+  padding: 70px var(--spacing-md);
+  box-sizing: border-box;
   text-align: center;
-  background-color: var(--color-huesito);
+  background-color: var(--color-ice-blue);
+  border-radius: 30px;
 }
 
 .cheatsheets-section h2 {
@@ -134,139 +139,6 @@
   margin: 0 auto;
   color: var(--font-color);
   line-height: 1.7;
-}
-
-
-/* ========================================
-   5. RESOURCES SECTION
-======================================== */
-
-.resources-section {
-  padding: var(--spacing-xl) var(--spacing-md);
-  text-align: center;
-  background-color: var(--color-background);
-}
-
-.resources-section h2 {
-  color: var(--color-primary);
-  font-size: 2rem;
-  margin: 0 0 var(--spacing-md);
-}
-
-.resources-section p {
-  max-width: 650px;
-  margin: 0 auto;
-  color: var(--font-color);
-  line-height: 1.7;
-}
-
-
-/* ========================================
-   6. HOMEPAGE DARK MODE
-======================================== */
-
-[data-theme="dark"] .hero {
-  background-color: #26384e;
-}
-
-[data-theme="dark"] .hero h1,
-[data-theme="dark"] .about-intro h2,
-[data-theme="dark"] .cheatsheets-section h2,
-[data-theme="dark"] .resources-section h2 {
-  color: #d7e5f4;
-}
-
-[data-theme="dark"] .hero h2 {
-  color: #a7bed3;
-}
-
-[data-theme="dark"] .cheatsheets-section {
-  background-color: #1e2d40;
-}
-
-[data-theme="dark"] .resources-section {
-  background-color: #172333;
-}
-
-
-/* ========================================
-   7. RESPONSIVE HOMEPAGE STYLES
-======================================== */
-
-/* Tablets and smaller screens */
-@media screen and (max-width: 768px) {
-
-  .hero {
-    min-height: auto;
-    padding: var(--spacing-lg) var(--spacing-md);
-  }
-
-  .hero-content {
-    flex-direction: column;
-    text-align: center;
-    gap: 30px;
-  }
-
-  .hero-text {
-    text-align: center;
-  }
-
-  .hero p {
-    margin: 0 auto;
-  }
-
-  .hero-image {
-    flex: none;
-    width: 100%;
-  }
-
-  .hero-image img {
-    max-width: 250px;
-  }
-
-  .about-section {
-    padding: var(--spacing-lg) var(--spacing-md);
-  }
-
-  .cheatsheets-section,
-  .resources-section {
-    padding: var(--spacing-lg) var(--spacing-md);
-  }
-}
-
-
-/* Mobile phones */
-@media screen and (max-width: 480px) {
-
-  .hero {
-    padding: var(--spacing-lg) var(--spacing-md);
-  }
-
-  .hero h1 {
-    font-size: 2.5rem;
-  }
-
-  .hero p {
-    font-size: 1rem;
-  }
-
-  .hero-image img {
-    max-width: 220px;
-  }
-
-  .about-intro p {
-    font-size: 1rem;
-  }
-}
-
-/* ========================================
-   CHEATSHEETS SECTION
-======================================== */
-
-.cheatsheets-section {
-  padding: 70px var(--spacing-md);
-  max-width: 1200px;
-  margin: 0 auto;
 }
 
 /* Introduction */
@@ -291,7 +163,7 @@
 
 
 /* ========================================
-   CATEGORY TABS
+   5. CATEGORY TABS
 ======================================== */
 
 .cheatsheets-tabs {
@@ -299,7 +171,6 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
-
   margin-bottom: 40px;
 }
 
@@ -334,18 +205,28 @@
 
 
 /* ========================================
-   CHEATSHEETS GRID
+   6. CHEATSHEETS GRID
 ======================================== */
 
 .cheatsheets-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 25px;
+  max-width: 1000px;
+  margin: 40px auto 0;
+}
+
+/* Responsive */
+
+@media screen and (max-width: 650px) {
+  .cheatsheets-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 
 /* ========================================
-   CHEATSHEET CARDS
+   7. CHEATSHEET CARDS
 ======================================== */
 
 .cheatsheet-card {
@@ -368,7 +249,6 @@
   box-shadow: 0 8px 20px rgba(36, 59, 90, 0.12);
 }
 
-
 /* Main clickable area */
 
 .cheatsheet-card-link {
@@ -378,7 +258,6 @@
   text-decoration: none;
   color: inherit;
 }
-
 
 /* Technology icons */
 
@@ -402,7 +281,6 @@
   margin-bottom: 18px;
 }
 
-
 /* Card footer */
 
 .cheatsheet-card-footer {
@@ -416,7 +294,6 @@
 .cheatsheet-card:hover .cheatsheet-card-footer {
   transform: translateX(4px);
 }
-
 
 /* External resource link */
 
@@ -435,7 +312,6 @@
   color: var(--color-primary);
 }
 
-
 /* Keyboard accessibility */
 
 .cheatsheet-card-link:focus-visible,
@@ -447,8 +323,31 @@
 
 
 /* ========================================
-   DARK MODE
+   8. HOMEPAGE DARK MODE
 ======================================== */
+
+[data-theme="dark"] .hero {
+  background-color: #26384e;
+}
+
+[data-theme="dark"] .hero h1,
+[data-theme="dark"] .about-intro h2,
+[data-theme="dark"] .cheatsheets-section h2,
+[data-theme="dark"] .resources-section h2 {
+  color: #d7e5f4;
+}
+
+[data-theme="dark"] .hero h2 {
+  color: #a7bed3;
+}
+
+[data-theme="dark"] .cheatsheets-section {
+  background-color: #1e2d40;
+}
+
+[data-theme="dark"] .resources-section {
+  background-color: #172333;
+}
 
 [data-theme="dark"] .cheatsheets-intro h2 {
   color: #d7e5f4;
@@ -492,21 +391,108 @@
 
 
 /* ========================================
-   RESPONSIVE DESIGN
+   9. RESOURCES SECTION
 ======================================== */
 
-/* Tablets */
+.resources-section {
+  padding: var(--spacing-xl) var(--spacing-md);
+  text-align: center;
+  background-color: var(--color-background);
+}
+
+.resources-section h2 {
+  color: var(--color-primary);
+  font-size: 2rem;
+  margin: 0 0 var(--spacing-md);
+}
+
+.resources-section p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--font-color);
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   10. RESPONSIVE HOMEPAGE STYLES
+======================================== */
+
+/* Tablets and smaller screens */
+
+@media screen and (max-width: 768px) {
+
+  .hero {
+    min-height: auto;
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .hero-text {
+    text-align: center;
+  }
+
+  .hero p {
+    margin: 0 auto;
+  }
+
+  .hero-image {
+    flex: none;
+    width: 100%;
+  }
+
+  .hero-image img {
+    max-width: 250px;
+  }
+
+  .about-section {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .cheatsheets-section,
+  .resources-section {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+}
+
+/* Mobile phones */
+
+@media screen and (max-width: 480px) {
+
+  .hero {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .hero-image img {
+    max-width: 220px;
+  }
+
+  .about-intro p {
+    font-size: 1rem;
+  }
+}
+
+/* Additional Cheatsheets responsive styles */
 
 @media screen and (max-width: 900px) {
 
   .cheatsheets-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-
 }
-
-
-/* Mobile */
 
 @media screen and (max-width: 600px) {
 
@@ -530,15 +516,15 @@
   .cheatsheets-grid {
     grid-template-columns: 1fr;
   }
-
 }
 
 
 /* ========================================
-    WEATHER DASHBOARD
+   11. WEATHER DASHBOARD
 ======================================== */
 
 /* Main weather section */
+
 #weather {
   max-width: 1100px;
   margin: 0 auto;
@@ -553,8 +539,9 @@
   margin-bottom: 30px;
 }
 
+
 /* ========================================
-   CURRENT WEATHER CARD
+   12. CURRENT WEATHER CARD
 ======================================== */
 
 .weather-today {
@@ -582,6 +569,7 @@
 }
 
 /* Temperature and weather icon */
+
 .current-weather-info {
   display: flex;
   align-items: center;
@@ -609,6 +597,7 @@
 }
 
 /* Weather details */
+
 .weather-details {
   display: flex;
   flex-wrap: wrap;
@@ -628,8 +617,9 @@
   font-weight: 600;
 }
 
+
 /* ========================================
-   3-DAY FORECAST
+   13. 3-DAY FORECAST
 ======================================== */
 
 .weather-forecast h3 {
@@ -639,6 +629,7 @@
 }
 
 /* Three cards in one row */
+
 .forecast-container {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -646,6 +637,7 @@
 }
 
 /* Individual forecast card */
+
 .forecast-card {
   min-width: 0;
   padding: 22px 15px;
@@ -691,8 +683,9 @@
   margin-top: 15px;
 }
 
+
 /* ========================================
-   WEATHER DARK MODE
+   14. WEATHER DARK MODE
 ======================================== */
 
 [data-theme="dark"] #weather h2,
@@ -730,11 +723,13 @@
   color: #d1dce8;
 }
 
+
 /* ========================================
-   WEATHER RESPONSIVE DESIGN
+   15. WEATHER RESPONSIVE DESIGN
 ======================================== */
 
 @media screen and (max-width: 600px) {
+
   #weather {
     padding: 50px 16px;
   }
